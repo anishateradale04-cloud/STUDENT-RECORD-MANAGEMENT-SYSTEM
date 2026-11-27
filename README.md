@@ -1,17 +1,17 @@
 # STUDENT-RECORD-MANAGEMENT-SYSTEM
 
 
-Overview
+*Overview
 
 A menu-driven C application to manage student records using a Singly Linked List (SLL) and file handling. It supports adding, displaying, deleting, modifying, sorting, reversing and saving student records.
 
-Features
+*Features
 
 - Add, display, delete and modify student records.
 - Sort by roll number and reverse the linked list.
 - Save and load records using "student.dat".
 
-Technologies
+*Technologies
 
 - C Programming
 - Singly Linked List
@@ -20,7 +20,7 @@ Technologies
 - Makefile
 - Linux
 
-Files
+*Files
 
 - "student.h" – Structure and function declarations.
 - "stud_main.c" – Main menu.
@@ -34,15 +34,14 @@ Files
 - "stud_rev.c" – Reverse list.
 - "Makefile" – Compile project.
 
-Compilation & Execution
+*Compilation & Execution
 
-make
-./student
+-   make
+-  ./student
 
-Clean
-
+*Clean
 make clean
 
-Concepts
+*Concepts
 
 Structures, pointers, linked lists, dynamic memory allocation, file handling, searching, sorting and modular programming.

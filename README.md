@@ -40,8 +40,9 @@ A menu-driven C application to manage student records using a Singly Linked List
 -  ./student
 
 *Clean
-make clean
+
+-make clean
 
 *Concepts
 
-Structures, pointers, linked lists, dynamic memory allocation, file handling, searching, sorting and modular programming.
+-Structures, pointers, linked lists, dynamic memory allocation, file handling, searching, sorting and modular programming.

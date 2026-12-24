@@ -67,14 +67,26 @@ int main()
 
             case 'e':
             case 'E':
-                printf("Save before exit? (y/n): ");
+                printf("\nS/s : Save and Exit\n");
+                printf("E/e : Exit Without Saving\n");
+                printf("Enter your choice: ");
                 scanf(" %c", &saveChoice);
 
-                if (saveChoice == 'y' || saveChoice == 'Y')
+                if (saveChoice == 's' || saveChoice == 'S')
+                {
                     saveStudent(head);
+                }
+                else if (saveChoice == 'e' || saveChoice == 'E')
+                {
+                    printf("Exiting without saving...\n");
+                }
+                else
+                {
+                    printf("Invalid choice\n");
+                    break;
+                }
 
                 temp = head;
-
                 while (temp != NULL)
                 {
                     head = temp->next;

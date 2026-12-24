@@ -3,9 +3,8 @@
 void deleteStudent(SLL **ptr)
 {
     SLL *temp, *prev;
-    int roll, choice;
-
-    char name[50];
+    int roll;
+    char choice, name[50];
 
     if (*ptr == NULL)
     {
@@ -13,14 +12,14 @@ void deleteStudent(SLL **ptr)
         return;
     }
 
-    printf("1. Delete by Roll Number\n");
-    printf("2. Delete by Name\n");
+    printf("\nR/r : Delete by Roll Number\n");
+    printf("N/n : Delete by Name\n");
     printf("Enter choice: ");
-    scanf("%d", &choice);
+    scanf(" %c", &choice);
 
-    if (choice == 1)
+    if (choice == 'r' || choice == 'R')
     {
-        printf("Enter roll number: ");
+        printf("Enter roll number to delete: ");
         scanf("%d", &roll);
 
         temp = *ptr;
@@ -41,10 +40,10 @@ void deleteStudent(SLL **ptr)
             return;
         }
     }
-    else if (choice == 2)
+    else if (choice == 'n' || choice == 'N')
     {
-        printf("Enter name: ");
-        scanf("%49s", name);
+        printf("Enter name to delete: ");
+        scanf(" %49[^\n]", name);
 
         temp = *ptr;
 
@@ -54,16 +53,9 @@ void deleteStudent(SLL **ptr)
             {
                 printf("Roll No: %d  Name: %s\n",
                        temp->rollno, temp->name);
-                break;
             }
 
             temp = temp->next;
-        }
-
-        if (temp == NULL)
-        {
-            printf("Student not found\n");
-            return;
         }
 
         printf("Enter roll number to delete: ");

@@ -3,7 +3,7 @@
 void addStudent(SLL **ptr)
 {
     SLL *new, *temp;
-    int roll;
+    int roll, found;
 
     new = malloc(sizeof(SLL));
 
@@ -13,40 +13,49 @@ void addStudent(SLL **ptr)
         return;
     }
 
-    printf("Enter roll number: ");
-    scanf("%d", &roll);
-
-    if (roll <= 0)
+    /* Generate random unique roll number */
+    while (1)
     {
-        printf("Roll number must be positive\n");
-        free(new);
-        return;
-    }
+        roll = rand() % 100 + 1;
+        found = 0;
 
-    temp = *ptr;
+        temp = *ptr;
 
-    while (temp != NULL)
-    {
-        if (temp->rollno == roll)
+        while (temp != NULL)
         {
-            printf("Roll number already exists\n");
-            free(new);
-            return;
+            if (temp->rollno == roll)
+            {
+                found = 1;
+                break;
+            }
+
+            temp = temp->next;
         }
 
-        temp = temp->next;
+        if (found == 0)
+            break;
     }
 
     new->rollno = roll;
 
+    printf("Automatically assigned Roll Number: %d\n", roll);
+
     printf("Enter name: ");
-    scanf("%49s", new->name);
+    scanf(" %49[^\n]", new->name);
 
     printf("Enter percentage: ");
     scanf("%f", &new->percentage);
 
+    if (new->percentage < 0 || new->percentage > 100)
+    {
+        printf("Invalid percentage\n");
+        free(new);
+        return;
+    }
+
     new->next = NULL;
 
+    /* Insert new node */
     if (*ptr == NULL)
     {
         *ptr = new;
